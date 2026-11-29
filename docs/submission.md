@@ -2,7 +2,7 @@
 
 The assignment's template, filled in. Each link opens the deliverable in this repository.
 
-**Name:** Group 5
+**Name:** Group 5 (Vik, Benny & Ram)
 **Repo link:** https://github.com/Vikasharista/warehousedockslotplanner (public)
 **Stack used:**
 - PostgreSQL 16;
