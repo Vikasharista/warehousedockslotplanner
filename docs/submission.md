@@ -2,10 +2,8 @@
 
 The assignment's template, filled in. Each link opens the deliverable in this repository.
 
-**Name:** _(your name)_
+**Name:** Group 5
 **Repo link:** https://github.com/Vikasharista/warehousedockslotplanner (public)
-**Live demo link (if deployed):** not deployed. One command runs it locally; [docs/deploy.md](deploy.md) puts the
-same stack on any Linux VM with HTTPS and demo accounts.
 **Stack used:**
 - PostgreSQL 16;
 - solver: Java 21 with Timefold Solver 2.8.0 on Quarkus 3.40;
@@ -44,8 +42,20 @@ docker compose up --build
 Then open http://localhost:5173 and sign in with `demo@setuhaul.local` / `setuhaul-demo-2026` (local only). The
 screens are Plan, Shipments, Capacity, Driver cases and a Driver chat console.
 
-**4. Scenario run (link):** [docs/scenario-run/README.md](scenario-run/README.md). It is a script, as the template
-allows: `./scripts/scenario-run.sh`.
+**4. Scenario run video (link):** [docs/scenario-run/scenario-run.mp4](scenario-run/scenario-run.mp4) (5 min 47 s).
+It walks through the brief's seven items in order:
+- the agent's conversations are replayed from the scripted run (S1, then S2a, then S4);
+- then, live in the web app:
+  - two drivers race for one slot in the Driver chat console;
+  - 8 drivers burst-request one slot: 1 hold, 0 double bookings;
+  - the escalated case is worked on the Driver cases screen;
+  - a gate check-in triggers a CHECKIN re-plan.
+
+A 40-second wait for the solver's trigger scan is cut out. The recorder is in
+[scripts/scenario-video/](../scripts/scenario-video/).
+
+The written evidence is [docs/scenario-run/README.md](scenario-run/README.md), produced by the script
+`./scripts/scenario-run.sh`.
 - It drives the real agent against the running planner and records every planner call.
 - Six deterministic evals and the database invariants score it, with the brief's measures and a two-layer review.
 - All 14 conversations are in [conversations.md](scenario-run/conversations.md).
